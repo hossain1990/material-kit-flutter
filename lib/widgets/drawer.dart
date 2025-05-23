@@ -130,6 +130,15 @@ class MaterialDrawer extends StatelessWidget {
                 title: "Components",
                 isSelected: currentPage == "Components" ? true : false),
             DrawerTile(
+                icon: Icons.restaurant_menu, // Or Icons.fastfood
+                onTap: () {
+                  if (currentPage != "Recipes")
+                    Navigator.pushReplacementNamed(context, '/recipes');
+                },
+                iconColor: Colors.black,
+                title: "Recipes",
+                isSelected: currentPage == "Recipes" ? true : false),
+            DrawerTile(
                 icon: Icons.account_circle,
                 onTap: () {
                   if (currentPage != "Profile")

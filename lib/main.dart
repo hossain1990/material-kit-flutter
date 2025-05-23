@@ -7,6 +7,7 @@ import 'package:material_kit_flutter/screens/settings.dart';
 import 'package:material_kit_flutter/screens/components.dart';
 import 'package:material_kit_flutter/screens/onboarding.dart';
 import 'package:material_kit_flutter/screens/pro.dart';
+import 'package:material_kit_flutter/screens/recipes_screen.dart';
 
 void main() => runApp(MaterialKitPROFlutter());
 
@@ -24,6 +25,7 @@ class MaterialKitPROFlutter extends StatelessWidget {
           "/components": (BuildContext context) => new Components(),
           "/profile": (BuildContext context) => new Profile(),
           "/settings": (BuildContext context) => new Settings(),
+          "/recipes": (BuildContext context) => new RecipesScreen(),
         });
   }
 }
