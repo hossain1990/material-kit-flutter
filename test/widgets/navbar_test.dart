@@ -36,4 +36,29 @@ void main() {
 
     expect(find.text('Home'), findsOneWidget);
   });
+
+  testWidgets('Navbar tag selection works correctly', (WidgetTester tester) async {
+    final List<String> tags = ['Fashion', 'Beauty', 'Kids'];
+    String selectedTag = tags[0];
+
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        appBar: Navbar(
+          tags: tags,
+          getCurrentPage: (tag) {
+            selectedTag = tag;
+          },
+        ),
+      ),
+    ));
+
+    expect(find.text(tags[0]), findsOneWidget);
+    expect(find.text(tags[1]), findsOneWidget);
+    expect(find.text(tags[2]), findsOneWidget);
+
+    await tester.tap(find.text(tags[1]));
+    await tester.pumpAndSettle();
+
+    expect(selectedTag, tags[1]);
+  });
 }
